@@ -8,7 +8,7 @@ Cloudflare Worker v4.6(`../mcp-server`)과 **같은 소스**(`src/*.js`, `data/c
 ## 환경 변수
 | 이름 | 기본 | 설명 |
 |---|---|---|
-| `PORT` | `8080` | 듣는 포트 |
+| `PORT` | `8000` | 듣는 포트(플랫폼은 8080을 예약하므로 8000 사용. 플랫폼 환경 변수 화면에서는 PORT를 못 넣으니 기본값을 그대로 쓴다) |
 | `HOST` | `0.0.0.0` | 바인드 주소 |
 | `AUTH_TOKEN` | (없음) | 설정하면 `POST /mcp`, `/api/*`에 `Authorization: Bearer <값>` 또는 `x-api-key: <값>` 필요. 값은 코드·이미지에 넣지 않고 배포 화면의 환경 변수/시크릿으로만 넣는다. 비우면 인증 없음(공개 읽기 전용). Worker와 같은 규칙 |
 | `ALLOWED_ORIGINS` | (모두 허용) | 쉼표로 구분한 허용 Origin |
@@ -17,9 +17,9 @@ Cloudflare Worker v4.6(`../mcp-server`)과 **같은 소스**(`src/*.js`, `data/c
 
 ## 실행
 ```bash
-node server.js                      # Node 20+, http://0.0.0.0:8080/mcp
+node server.js                      # Node 20+, http://0.0.0.0:8000/mcp
 docker build -t yeongeop-beopsa-mcp:4.6 .
-docker run --rm -p 8080:8080 -e AUTH_TOKEN="$AUTH_TOKEN" yeongeop-beopsa-mcp:4.6
+docker run --rm -p 8000:8000 -e AUTH_TOKEN="$AUTH_TOKEN" yeongeop-beopsa-mcp:4.6
 ```
 이미지: `node:20-alpine`, 비루트(`node`), 비밀값 없음, HEALTHCHECK `/health`.
 

@@ -21,7 +21,7 @@ node server.js                      # Node 20+, http://0.0.0.0:8000/mcp
 docker build -t yeongeop-beopsa-mcp:4.6 .
 docker run --rm -p 8000:8000 -e AUTH_TOKEN="$AUTH_TOKEN" yeongeop-beopsa-mcp:4.6
 ```
-이미지: `node:20-alpine`, 비루트(`node`), 비밀값 없음, HEALTHCHECK `/health`.
+이미지: 다단계 빌드. 빌드 단계에서만 `node:24-alpine`을 쓰고, 최종 바탕은 `gcr.io/distroless/static-debian13:nonroot`에 node 실행 파일과 필요한 라이브러리(musl·libstdc++·libgcc)만 넣는다. npm/npx/corepack/yarn·셸·패키지 관리자 없음(취약점 검사 Critical 2건 cross-spawn·tar 제거). 비루트(65532), 비밀값 없음, HEALTHCHECK `/health`(셸 없이 node로 실행).
 
 ## 확인
 ```bash

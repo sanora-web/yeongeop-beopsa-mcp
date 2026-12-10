@@ -21,7 +21,7 @@ node server.js                      # Node 20+, http://0.0.0.0:8000/mcp
 docker build -t yeongeop-beopsa-mcp:4.6 .
 docker run --rm -p 8000:8000 -e AUTH_TOKEN="$AUTH_TOKEN" yeongeop-beopsa-mcp:4.6
 ```
-이미지: 다단계 빌드. 빌드 단계에서만 `node:24-alpine`을 쓰고, 최종 바탕은 `gcr.io/distroless/static-debian13:nonroot`에 node 실행 파일과 필요한 라이브러리(musl·libstdc++·libgcc)만 넣는다. npm/npx/corepack/yarn·셸·패키지 관리자 없음(취약점 검사 Critical 2건 cross-spawn·tar 제거). 비루트(65532), 비밀값 없음, HEALTHCHECK `/health`(셸 없이 node로 실행).
+이미지: 단일 단계 `node:20-alpine`(검수에서 빌드까지는 성공했던 1.0.0과 같은 바탕). 공식 node 이미지에 같이 들어 있는 npm/npx/corepack/yarn을 지워, 취약점 검사에서 Critical로 걸린 cross-spawn·tar도 같이 없앤다(Trivy 기준 Critical 0). 비루트(`node`), 비밀값 없음, HEALTHCHECK `/health`. 1.0.1의 다단계(gcr.io/distroless) 방식은 플랫폼에서 "이미지 빌드 실패"로 반려되어 되돌렸다.
 
 ## 확인
 ```bash

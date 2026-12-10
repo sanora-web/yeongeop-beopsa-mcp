@@ -1,0 +1,9 @@
+{
+  "name": "yeongeop-beopsa-mcp-container",
+  "version": "4.6.0",
+  "private": true,
+  "description": "영업법사 MCP 도구 서버 (Streamable HTTP, Node 20+ 컨테이너). 소스는 Worker v4.6과 같다.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node test/smoke.mjs", "verify": "sh scripts/verify-same-as-worker.sh" }
+}
